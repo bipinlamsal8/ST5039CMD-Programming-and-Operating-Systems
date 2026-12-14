@@ -1,0 +1,18 @@
+# Compiled C programs
+*.o
+*.out
+*.exe
+a.out
+
+# GCC intermediate files
+*.i
+*.s
+
+# Debugging files
+core
+core.*
+
+# Temporary files
+*.tmp
+*.swp
+*~
