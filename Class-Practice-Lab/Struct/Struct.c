@@ -2,28 +2,50 @@
 
 // Define the blueprint for a custom student record
 struct Student {
-    int id;          // Takes 4 bytes
-    char grade;      // Takes 1 byte (Compiler adds 3 hidden bytes of padding here!)
+    int id;
+    char name[20];
+    char address[30];
+    char grade;
+    float marks;
 };
 
 int main() {
 
-    // 1. Create and initialize an instance of our struct
-    struct Student s1 = {101, 'A'};
+    // 1. Create and initialize 10 students
+    struct Student s1[10] = {
+        {101, "Ram", "Kathmandu", 'A', 90.5},
+        {102, "Sita", "Pokhara", 'B', 78.5},
+        {103, "Hari", "Lalitpur", 'A', 88.0},
+        {104, "Gita", "Bhaktapur", 'B', 75.5},
+        {105, "Ramesh", "Chitwan", 'A', 92.0},
+        {106, "Sunita", "Dharan", 'C', 65.5},
+        {107, "Bikash", "Butwal", 'B', 80.0},
+        {108, "Anisha", "Biratnagar", 'A', 95.0},
+        {109, "Suman", "Hetauda", 'B', 82.5},
+        {110, "Prakash", "Janakpur", 'C', 68.0}
+    };
 
     // 2. READ & WRITE OPERATIONS (Using the dot operator)
-    printf("--- Student s1 Details ---\n");
-    printf("ID:    %d\n", s1.id);
-    printf("Grade: %c\n", s1.grade);
+    for (int i = 0; i < 10; i++) {
+
+        printf("\n--- Student %d Details ---\n", i + 1);
+        printf("ID: %d\n", s1[i].id);
+        printf("Name: %s\n", s1[i].name);
+        printf("Address: %s\n", s1[i].address);
+        printf("Grade: %c\n", s1[i].grade);
+        printf("Marks: %.2f\n", s1[i].marks);
+
+    }
 
     // 3. Memory Architecture Proof
-    printf("Size of int id:    %lu bytes\n", sizeof(s1.id));
-    printf("Size of char grade: %lu byte\n", sizeof(s1.grade));
+    printf("\nSize of int id: %lu bytes\n", sizeof(s1[0].id));
+    printf("Size of char grade: %lu byte\n", sizeof(s1[0].grade));
+	    printf("Size of name: %lu bytes\n", sizeof(s1[0].name));
+    printf("Size of address: %lu bytes\n", sizeof(s1[0].address));
+    printf("Size of float marks: %lu bytes\n", sizeof(s1[0].marks));
 
-    // Sum of variables = 4 + 1 + 3 = 8 bytes.
-    // 3 bytes is structure padding
-    printf("Total Struct Size: %lu bytes\n", sizeof(s1));
+    printf("Total Struct Size: %lu bytes\n", sizeof(s1[0]));
+    printf("Total Size of 10 Students: %lu bytes\n", sizeof(s1));
 
     return 0;
 }
-

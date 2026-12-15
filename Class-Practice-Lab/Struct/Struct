@@ -1,0 +1,44 @@
+int main() {
+
+    struct Student students[10] = {
+        {101, "Ram Sharma", "Kathmandu", 'A', 90.5},
+        {102, "Sita Thapa", "Pokhara", 'B', 78.5},
+        {103, "Hari Karki", "Lalitpur", 'A', 88.0},
+        {104, "Gita Shrestha", "Bhaktapur", 'B', 75.5},
+        {105, "Ramesh Gurung", "Chitwan", 'A', 92.0},
+        {106, "Sunita Rai", "Dharan", 'C', 65.5},
+        {107, "Bikash Tamang", "Butwal", 'B', 80.0},
+        {108, "Anisha KC", "Biratnagar", 'A', 95.0},
+        {109, "Suman Lama", "Hetauda", 'B', 82.5},
+        {110, "Prakash Adhikari", "Janakpur", 'C', 68.0}
+    };
+
+    printf("\n========== STUDENT DETAILS ==========\n");
+
+    for (int i = 0; i < 10; i++) {
+
+        printf("\nStudent %d\n", i + 1);
+        printf("-------------------------------------\n");
+        printf("ID      : %d\n", students[i].id);
+        printf("Name    : %s\n", students[i].name);
+        printf("Address : %s\n", students[i].address);
+        printf("Grade   : %c\n", students[i].grade);
+        printf("Marks   : %.2f\n", students[i].marks);
+    }
+
+    printf("\n========== MEMORY DETAILS ==========\n");
+
+    printf("Size of int       : %lu bytes\n", sizeof(int));
+    printf("Size of name      : %lu bytes\n", sizeof(students[0].name));
+    printf("Size of address   : %lu bytes\n", sizeof(students[0].address));
+    printf("Size of char      : %lu bytes\n", sizeof(char));
+    printf("Size of float     : %lu bytes\n", sizeof(float));
+
+    printf("Size of one Student structure : %lu bytes\n",
+           sizeof(struct Student));
+
+    printf("Size of all 10 Students       : %lu bytes\n",
+           sizeof(students));
+
+    return 0;
+}
